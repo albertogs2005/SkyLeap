@@ -1,8 +1,6 @@
 import java.awt.Graphics;
 import java.awt.Image;
-import javax.swing.ImageIcon;
 import java.awt.Rectangle;
-import java.net.URL;
 
 public class Player {
     private int x, y;
@@ -16,13 +14,7 @@ public class Player {
     public Player(int startX, int startY) {
         this.x = startX;
         this.y = startY;
-        URL url = getClass().getResource("/imagenes/player.png");
-        if (url != null) {
-            playerImage = new ImageIcon(url).getImage();
-        } else {
-            System.err.println("ERROR: No se encontró /imagenes/player.png en el classpath");
-            playerImage = null;
-        }
+        playerImage = ImageCache.get("/imagenes/player.png");
     }
 
     public void update() {
@@ -40,10 +32,6 @@ public class Player {
 
     public void setGravedadInvertida(boolean estado) {
         gravedadInvertida = estado;
-    }
-
-    public boolean isGravedadInvertida() {
-        return gravedadInvertida;
     }
 
     public void draw(Graphics g) {

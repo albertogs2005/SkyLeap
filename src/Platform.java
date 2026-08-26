@@ -1,10 +1,4 @@
 import java.awt.*;
-import javax.imageio.ImageIO;
-import javax.swing.ImageIcon;
-
-import java.io.File;
-import java.io.IOException;
-import java.net.URL;
 
 public class Platform {
     private int x, y;
@@ -66,22 +60,7 @@ public class Platform {
         this.width = width;
         this.height = height;
         this.bounds = new Rectangle(x, y, width, height);
-        URL url = getClass().getResource("/imagenes/image.png");
-        if (url != null) {
-            this.platformImage = new ImageIcon(url).getImage();
-        } else {
-            System.err.println("ERROR: No se encontró /imagenes/image.png en el classpath");
-            this.platformImage = null;
-        }
-    }
-
-    // Método para cargar una imagen en la plataforma
-    public void setImage(String imagePath) {
-        try {
-            this.platformImage = ImageIO.read(new File(imagePath));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        this.platformImage = ImageCache.get("/imagenes/image.png");
     }
 
     public void draw(Graphics g) {

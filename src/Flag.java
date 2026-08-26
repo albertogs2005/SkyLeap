@@ -1,8 +1,5 @@
 import java.awt.Graphics;
 import java.awt.Image;
-import java.net.URL;
-
-import javax.swing.ImageIcon;
 
 public class Flag {
     private int x, y;
@@ -13,19 +10,11 @@ public class Flag {
     public Flag(int x, int y) {
         this.x = x;
         this.y = y;
-        URL url = getClass().getResource("/imagenes/meta.jpeg");
-        if (url != null) {
-            this.flagImage = new ImageIcon(url).getImage();
-        } else {
-            System.err.println("No se pudo cargar la imagen de la bandera: /imagenes/meta.jpeg no existe en el classpath");
-            this.flagImage = null;
-        }
+        this.flagImage = ImageCache.get("/imagenes/meta.jpeg");
     }
 
     public int getX() { return x; }
     public int getY() { return y; }
-    public int getWidth() { return width; }
-    public int getHeight() { return height; }
 
     public void setX(int x) {
         this.x = x;

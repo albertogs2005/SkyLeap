@@ -49,21 +49,29 @@ class MenuNiveles extends JFrame {
 
         // Botones de nivel
         for (int i = 1; i <= 5; i++) {
-            JButton botonNivel = new JButton("Nivel " + i);
+            boolean desbloqueado = Progreso.estaDesbloqueado(i);
+            Integer mejorIntentos = Progreso.getMejorIntentos(i);
+
+            String texto = "Nivel " + i + (desbloqueado ? "" : " (bloqueado)");
+
+            JButton botonNivel = new JButton(texto);
             botonNivel.setAlignmentX(Component.CENTER_ALIGNMENT);
             botonNivel.setMaximumSize(new Dimension(200, 50));
             botonNivel.setFont(new Font("Retro Gaming", Font.BOLD, 20));
-            botonNivel.setBackground(new Color(34, 139, 34));
+            botonNivel.setBackground(desbloqueado ? new Color(34, 139, 34) : new Color(90, 90, 90));
             botonNivel.setForeground(Color.WHITE);
             botonNivel.setFocusPainted(false);
             botonNivel.setBorderPainted(false);
             botonNivel.setOpaque(true);
-            
-            botonNivel.addMouseListener(new java.awt.event.MouseAdapter() {
-                public void mousePressed(java.awt.event.MouseEvent evt) {
-                    AudioManager.playButtonSound();
-                }
-            });            
+            botonNivel.setEnabled(desbloqueado);
+
+            if (desbloqueado) {
+                botonNivel.addMouseListener(new java.awt.event.MouseAdapter() {
+                    public void mousePressed(java.awt.event.MouseEvent evt) {
+                        AudioManager.playButtonSound();
+                    }
+                });
+            }
 
             final int nivel = i;
             botonNivel.addActionListener(e -> {
@@ -143,7 +151,18 @@ class MenuNiveles extends JFrame {
             });
 
             centerPanel.add(botonNivel);
-            centerPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+
+            if (desbloqueado && mejorIntentos != null) {
+                JLabel recordLabel = new JLabel(
+                        "Récord: " + mejorIntentos + (mejorIntentos == 1 ? " intento" : " intentos"));
+                recordLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+                recordLabel.setFont(new Font("Retro Gaming", Font.PLAIN, 14));
+                recordLabel.setForeground(Color.BLACK);
+                centerPanel.add(Box.createRigidArea(new Dimension(0, 4)));
+                centerPanel.add(recordLabel);
+            }
+
+            centerPanel.add(Box.createRigidArea(new Dimension(0, 16)));
         }
 
 

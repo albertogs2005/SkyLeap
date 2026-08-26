@@ -1,7 +1,4 @@
 import java.awt.*;
-import java.net.URL;
-
-import javax.swing.ImageIcon;
 
 public class Missile {
     private int x, y;
@@ -13,18 +10,7 @@ public class Missile {
     public Missile(int startX, int playerY) {
         this.x = startX;
         this.y = playerY;
-        try {
-            URL url = getClass().getResource("/imagenes/Misil.png");
-            if (url != null) {
-                misilImage = new ImageIcon(url).getImage();
-            } else {
-                System.err.println("No se pudo cargar la imagen del misil: /imagenes/Misil.png no existe en el classpath");
-                misilImage = null;
-            }
-        } catch (Exception e) {
-            System.err.println("No se pudo cargar la imagen del misil.");
-            e.printStackTrace();
-        }
+        misilImage = ImageCache.get("/imagenes/Misil.png");
     }
 
     // Mover siempre el misil a la izquierda, sin delay.
@@ -65,11 +51,6 @@ public class Missile {
         return active;
     }
 
-    public int getX() {
-        return x;
-    }
-
-    // Si necesitas reajustar la X en GameLoop (para que avance con el mundo antes de disparar)
     public void setX(int x) {
         this.x = x;
     }

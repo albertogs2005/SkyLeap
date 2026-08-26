@@ -17,6 +17,7 @@ public class PlayerControls extends KeyAdapter {
         if (e.getKeyCode() == KeyEvent.VK_SPACE && player != null) {
             GameLoop.startGame();
             player.jump();
+            AudioManager.playJumpSound();
         }
 
         if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {

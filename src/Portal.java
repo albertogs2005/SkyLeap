@@ -1,31 +1,17 @@
 import java.awt.*;
-import java.net.URL;
-
-import javax.swing.ImageIcon;
 
 public class Portal {
     private int x, y, width, height;
     private Image portalImage;
+    private boolean invierteGravedad;
 
-    public Portal(int x, int y, int width, int height, String imagePath) {
+    public Portal(int x, int y, int width, int height, String imagePath, boolean invierteGravedad) {
         this.x = x;
         this.y = y;
         this.width = width;
         this.height = height;
-        new Rectangle(x, y, width, height);
-
-        try {
-            URL url = getClass().getResource("/" + imagePath);
-            if (url != null) {
-                this.portalImage = new ImageIcon(url).getImage();
-            } else {
-                System.err.println("No se pudo cargar la imagen del portal: " + imagePath);
-                this.portalImage = null;
-            }
-        } catch (Exception e) {
-            System.err.println("No se pudo cargar la imagen del portal: " + imagePath);
-            e.printStackTrace();
-        }
+        this.invierteGravedad = invierteGravedad;
+        this.portalImage = ImageCache.get("/" + imagePath);
     }
 
     public Rectangle getBounds() {
@@ -45,6 +31,10 @@ public class Portal {
 
     public boolean checkCollision(Player player) {
         return getBounds().intersects(player.getBounds());
+    }
+
+    public boolean invierteGravedad() {
+        return invierteGravedad;
     }
 
     public void setX(int x) {
